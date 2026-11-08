@@ -73,6 +73,17 @@ export const projects: Project[] = [
     tags: ['FreeSWITCH', 'Python', 'vLLM', 'F5-TTS', 'Hetzner GPU'],
     hideInPK: true,
   },
+  // Added 2026-11-08 at the owner's request: the owner is lead developer of this platform.
+  // The client stays unnamed and its customers are never named. Features only restate
+  // what the platform publishes; nothing from its unreleased revamp plan.
+  {
+    title: 'Cloud digital signage platform',
+    category: 'Full-stack',
+    tagline: 'Screens across retail chains that change content on their own',
+    description:
+      'Lead developer across the whole platform for a cloud signage product used by national retail chains. Content is scheduled by day, time and date. Android and LG webOS players keep playing offline. Canva designs sync to playlists. One dashboard shows live status, connection health and remote screenshots, and proof-of-play and uptime reports export to PDF and Excel.',
+    tags: ['Android', 'LG webOS', 'Scheduling', 'Canva', 'Reporting'],
+  },
   {
     title: 'Call-tracking & analytics platform',
     category: 'Full-stack',
