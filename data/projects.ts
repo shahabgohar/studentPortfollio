@@ -60,9 +60,9 @@ export const projects: Project[] = [
       'A voice agent that detects what the caller wants and routes the conversation through the matching script-based flow. Built and running end to end as a local build; production deployment is set up per client, on servers sized to their call volume.',
     tags: ['Voice AI', 'Intent detection'],
   },
-  // Restored 2026-10-15 at the owner's request, exactly as written in July. It
-  // stays geo-hidden on /projects (hideInPK), but the homepage Work row that
-  // restates it is shown to every visitor; he chose that knowingly.
+  // Restored 2026-10-15 at the owner's request, exactly as written in July.
+  // Shown to every visitor since 2026-12-01: the owner chose to stop hiding
+  // his call-operation work from visitors in Pakistan.
   {
     title: 'Real-time AI voice-agent platform',
     category: 'AI',
@@ -71,17 +71,17 @@ export const projects: Project[] = [
     description:
       'A self-hosted conversational voicebot that autonomously handles thousands of live phone calls in real time. FreeSWITCH handles SIP/RTP and media while a Python engine runs transcription, voicemail detection, dynamic call flows, and live transfers on a self-hosted ASR/VAD/TTS/LLM stack (Whisper, F5-TTS, Qwen via vLLM) across a fleet of Hetzner GPU servers.',
     tags: ['FreeSWITCH', 'Python', 'vLLM', 'F5-TTS', 'Hetzner GPU'],
-    hideInPK: true,
   },
   // Added 2026-11-08 at the owner's request: the owner is lead developer of this platform.
-  // The client stays unnamed and its customers are never named. Features only restate
-  // what the platform publishes; nothing from its unreleased revamp plan.
+  // The client is confidential: never name it, link its domain or name its market.
+  // Features only restate what the platform publishes; nothing from its unreleased
+  // revamp plan.
   {
     title: 'Cloud digital signage platform',
     category: 'Full-stack',
-    tagline: 'Screens across retail chains that change content on their own',
+    tagline: 'Screens that change content on their own',
     description:
-      'Lead developer across the whole platform for a cloud signage product used by national retail chains. Content is scheduled by day, time and date. Android and LG webOS players keep playing offline. Canva designs sync to playlists. One dashboard shows live status, connection health and remote screenshots, and proof-of-play and uptime reports export to PDF and Excel.',
+      'Lead developer across the whole platform for a cloud signage product. Content is scheduled by day, time and date. Android and LG webOS players keep playing offline. Canva designs sync to playlists. One dashboard shows live status, connection health and remote screenshots, and proof-of-play and uptime reports export to PDF and Excel.',
     tags: ['Android', 'LG webOS', 'Scheduling', 'Canva', 'Reporting'],
   },
   {
@@ -101,7 +101,6 @@ export const projects: Project[] = [
     description:
       'A multi-tenant digital signage platform for designing multi-zone layouts, managing media, and scheduling content across a fleet of networked displays. Built the CodeIgniter/MySQL sync APIs and multi-tenant backend, a jQuery admin dashboard with a drag-and-drop layout editor and resumable uploads, and native Windows (.NET/WPF) and Android (Java) players that sync in real time with the CMS.',
     tags: ['PHP', 'CodeIgniter', 'MySQL', '.NET/WPF', 'Java'],
-    href: 'https://imaginesignage.com/',
   },
   // Description is the owner's own wording (2026-09-25). The system is built for
   // Ireland and the UK (EUR/GBP, one Stripe account per region) and more

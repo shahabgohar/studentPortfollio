@@ -1,6 +1,6 @@
 # Shahab Gohar, AI Engineer
 
-> Personal services site of Shahab Gohar: AI automation, CRM integration (SuiteCRM, Mautic, Odoo), and custom software for small and mid-size businesses. Every project starts with a fixed written quote and a working demo in 14 days, or the client doesn't pay.
+> Personal services site of Shahab Gohar: AI automation, CRM integration (SuiteCRM, Mautic, Odoo), and custom software for small and mid-size businesses. Every project starts with a fixed written quote, and clients see a working demo on their own data by day 14.
 
 ## Pages
 
@@ -23,6 +23,6 @@
 ## Facts
 
 - Pricing: automation sprints from $1,900; custom builds from $6,500; CRM ownership retainers from $950/month
-- Track record: 5.0 average rating across 35+ five-star client reviews, clients in 10 countries
+- Track record: 5.0 from 36 client reviews, clients in 10 countries
 - Products: AI Dashlet Generator and Business Card Reader, both published on the SuiteCRM Store
 - Contact: shahab.developer.work@gmail.com

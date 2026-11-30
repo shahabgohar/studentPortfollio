@@ -162,7 +162,7 @@ useHead({
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-primary/65">
             Send the problem and I'll tell you what to build, automate, or fix first.
-            Working demo in 14 days, or you don't pay.
+            A working demo on your own data by day 14.
           </p>
           <a
             :href="calUrl"

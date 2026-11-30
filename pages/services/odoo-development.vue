@@ -85,7 +85,7 @@ const sections = [
     lede="Custom Odoo modules, views, and integrations that extend Odoo instead of patching its code. Built by the engineer behind two SuiteCRM Store add-ons and a Stripe-to-Xero billing system running in production."
     :sections="sections"
     :faqs="faqs"
-    cta="Send the Odoo change, module idea, integration, or broken workflow. You'll get a clear build path and a working demo in 14 days, or you don't pay."
+    cta="Send the Odoo change, module idea, integration, or broken workflow. You'll get a written plan and a fixed price within 2 days."
     :related="[
       { to: '/services/suitecrm-development/', label: 'SuiteCRM development & customization' },
       { to: '/services/ai-development/', label: 'AI development: RAG, LLM apps & agents' },

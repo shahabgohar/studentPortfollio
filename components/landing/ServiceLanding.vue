@@ -137,14 +137,13 @@ const callUrl = 'https://cal.com/shahabgohar/build-discussion'
         class="mt-16 rounded-lg border border-primary/15 p-8 text-center"
       >
         <h2 class="font-grotesk text-2xl font-semibold sm:text-3xl">
-          Working demo in 14 days. Or you don't pay.
+          A working demo on your own data by day 14.
         </h2>
         <p class="mx-auto mt-3 max-w-xl text-primary/75">
           <template v-if="cta">{{ cta }}</template>
           <template v-else>
             Send the SuiteCRM migration, plugin idea, integration, or broken
-            workflow. You'll get a clear build path and a working demo in 14
-            days, or you don't pay.
+            workflow. You'll get a written plan and a fixed price within 2 days.
           </template>
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-4 font-ibmMono text-sm">

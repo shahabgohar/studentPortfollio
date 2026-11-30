@@ -6,7 +6,7 @@ export const useMetaTags = () => {
 
     const defaultTitle = 'AI Engineer: Agents, RAG & CRM Automation | Shahab Gohar'
     const defaultDescription =
-      'Production AI engineering: AI agents, RAG, and CRM automation that run safely on live business systems. Working demo in 14 days or you don\'t pay.'
+      'I build the software your operations run on: CRM automation, call tracking, AI call analytics and AI agents. A working demo on your own data by day 14.'
     const defaultKeywords =
       'AI solution engineer, solution engineer, business automation, workflow automation, ' +
       'custom software development, AI automation, AI workflows, AI integration, ' +

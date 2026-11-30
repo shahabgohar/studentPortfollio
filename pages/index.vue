@@ -17,7 +17,7 @@ const showFloatBtnFlg = ref(false);
 // restates something the site already said; do not add new claims.
 const specs = [
   { param: "Client rating", value: "5.0", unit: "/ 5.0", cond: "Average across 36 client reviews" },
-  { param: "Time to a working demo", value: "14", unit: "days", cond: "Running against your real workflow, or you don't pay" },
+  { param: "Time to a working demo", value: "14", unit: "days", cond: "Running on your real data, not a mock-up" },
   { param: "Unintended writes", value: "0", unit: "", cond: "Live WhatsApp-to-CRM system, in production" },
   { param: "Countries served", value: "10", unit: "", cond: "Including the US, the UK, and Germany" },
   { param: "Shipping software", value: "5+", unit: "years", cond: "" },
@@ -147,7 +147,6 @@ const packages = [
     price: "$1,900",
     tagline: "One painful workflow, automated end to end.",
     duration: "2 weeks",
-    popular: false,
     features: [
       "Workflow audit and mapping session",
       "One automation built and integrated (CRM, email, WhatsApp, sheets)",
@@ -162,7 +161,6 @@ const packages = [
     price: "$6,500",
     tagline: "A full product or AI system, owned end to end by one engineer.",
     duration: "4-8 weeks",
-    popular: true,
     features: [
       "Web, mobile, or desktop app, or an applied AI workflow",
       "Design, build, and deploy with no team to coordinate",
@@ -178,7 +176,6 @@ const packages = [
     per: "/mo",
     tagline: "Your SuiteCRM or Mautic, kept fast, integrated, and improving.",
     duration: "monthly, cancel anytime",
-    popular: false,
     features: [
       "Small fixes and tweaks handled continuously",
       "One automation improvement shipped every month",
@@ -268,8 +265,8 @@ const faqs = [
     a: "No. I build on top of what you already run. Most projects are integrations and automations around your existing CRM, inbox, WhatsApp, and spreadsheets, not replacements. If your stack genuinely blocks you, I'll say so on the call and tell you the cheapest way out.",
   },
   {
-    q: "What does “demo in 14 days or you don't pay” actually mean?",
-    a: "After the scoping call you get a written deliverable, one price, and a demo date 14 days out. If I don't show you a working demo running against your real workflow by that date, you owe nothing. The risk sits with me, not you.",
+    q: "What happens in the first 14 days?",
+    a: "Within 2 days of the call you get a written scope with one price and one deadline, and nothing starts until you approve it. Then I build on your real data, with live writes switched off until you say yes. By day 14 you see a working demo running against your real workflow, not slides.",
   },
   {
     q: "How much of my team's time will this take?",
@@ -356,12 +353,8 @@ onBeforeUnmount(() => heroObserver?.disconnect());
       <section ref="hero" class="border-b border-primary">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <div class="flex items-center justify-between gap-4 border-b border-primary/15 py-3">
-            <p class="label flex items-center gap-2.5 whitespace-nowrap">
-              <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-go"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-go"></span>
-              </span>
-              Open for new builds
+            <p class="label whitespace-nowrap">
+              Shahab Gohar <span class="mx-1.5 text-info" aria-hidden="true">/</span> AI engineering
             </p>
             <p class="label hidden whitespace-nowrap text-primary/70 lg:block">
               Fixed price <span class="mx-1.5 text-info" aria-hidden="true">/</span> Fixed deadline
@@ -370,11 +363,10 @@ onBeforeUnmount(() => heroObserver?.disconnect());
           </div>
 
           <h1 class="display hero-title pt-7 sm:pt-10">
-            <!-- The trailing spaces matter: the lines are display:block spans, so
-                 without them the heading's text reads "automation.Working". -->
-            <span class="block">Production AI <br class="sm:hidden" />engineering.{{ " " }}</span>
-            <span class="block">Working demo <br class="sm:hidden" />in 14 days,{{ " " }}</span>
-            <span class="mt-[0.09em] block"><span class="stamp hero-stamp">or you <br class="sm:hidden" />don't pay.</span></span>
+            <!-- The trailing space matters: the lines are display:block spans, so
+                 without it the heading's text reads "softwareyour". -->
+            <span class="block">I build the <br class="sm:hidden" />software{{ " " }}</span>
+            <span class="block">your <br class="sm:hidden" />operations <br class="sm:hidden" />run on.</span>
           </h1>
 
           <div
@@ -409,8 +401,8 @@ onBeforeUnmount(() => heroObserver?.disconnect());
                 </div>
               </div>
               <p class="mt-6 max-w-md text-xl leading-8 text-primary/80">
-                I'm Shahab. I build AI systems that hold up in production: agents,
-                RAG, and CRM automation, plus the software around them.
+                CRM automation, call tracking, AI call analytics and AI agents.
+                More than 2 million calls a day already run through systems I've built.
               </p>
               <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
                 <a :href="calBookingUrl" target="_blank" rel="noreferrer" class="btn btn-hot">
@@ -434,12 +426,13 @@ onBeforeUnmount(() => heroObserver?.disconnect());
               <div class="mt-10 hidden border border-primary/25 lg:block">
                 <div class="hazard h-1.5" aria-hidden="true"></div>
                 <div class="p-5">
-                  <p class="label text-primary/80">The guarantee, in full</p>
-                  <p class="mt-3 text-[0.9375rem] leading-[1.6] text-primary/80">
-                    You get a written scope, one price, and a demo date 14 days
-                    out. No working demo on your real workflow by that date?
-                    You owe nothing. The risk sits with me, not you.
-                  </p>
+                  <p class="label text-primary/80">How I work</p>
+                  <ul class="mt-3 grid gap-2 text-[0.9375rem] leading-[1.6] text-primary/80">
+                    <li><strong class="font-semibold text-primary">Fixed price.</strong> One written quote, never hourly.</li>
+                    <li><strong class="font-semibold text-primary">Demo by day 14.</strong> Running on your real data, not a mock-up.</li>
+                    <li><strong class="font-semibold text-primary">Safe by design.</strong> Staging first, and your approval before any live write.</li>
+                    <li><strong class="font-semibold text-primary">Yours to keep.</strong> Code, docs and access stay with you.</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -620,7 +613,8 @@ onBeforeUnmount(() => heroObserver?.disconnect());
           <SectionHead kicker="Pricing" title="Three ways to work with me. All fixed price.">
             <p>
               You know the price and the deadline before anything starts. Exact
-              quote after the first call, never hourly.
+              quote after the first call, never hourly. If a build won't pay for
+              itself, I'll tell you not to do it.
             </p>
           </SectionHead>
 
@@ -629,35 +623,25 @@ onBeforeUnmount(() => heroObserver?.disconnect());
               v-for="(pkg, i) in packages"
               :key="pkg.name"
               class="reveal relative flex flex-col p-7 sm:p-9"
-              :class="[
-                pkg.popular ? 'bg-primary text-secondary' : '',
-                i > 0 ? 'border-t border-primary lg:border-l lg:border-t-0' : '',
-              ]"
+              :class="i > 0 ? 'border-t border-primary lg:border-l lg:border-t-0' : ''"
             >
-              <div class="flex min-h-[1.75rem] items-start justify-between gap-4">
-                <h3 class="label pt-1.5" :class="pkg.popular ? 'text-secondary/75' : 'text-primary/75'">{{ pkg.name }}</h3>
-                <span v-if="pkg.popular" class="label stamp !px-2 !py-1">Most popular</span>
-              </div>
+              <h3 class="label pt-1.5 text-primary/75">{{ pkg.name }}</h3>
               <p class="mt-7 flex items-baseline gap-2">
-                <span class="label" :class="pkg.popular ? 'text-secondary/65' : 'text-primary/65'">from</span>
+                <span class="label text-primary/65">from</span>
                 <span class="display tabular text-[clamp(3.5rem,6vw,4.75rem)]">{{ pkg.price }}</span>
                 <span v-if="pkg.per" class="wd-75 text-2xl font-bold">{{ pkg.per }}</span>
               </p>
-              <p class="mono mt-3 uppercase" :class="pkg.popular ? 'text-secondary/70' : 'text-primary/70'">
+              <p class="mono mt-3 uppercase text-primary/70">
                 {{ pkg.duration }}
               </p>
               <p class="mt-6 min-h-[3.5rem] text-lg leading-7">{{ pkg.tagline }}</p>
-              <ul
-                class="mt-6 grid gap-3 border-t pt-6"
-                :class="pkg.popular ? 'border-secondary/25' : 'border-primary/20'"
-              >
+              <ul class="mt-6 grid gap-3 border-t border-primary/20 pt-6">
                 <li
                   v-for="feature in pkg.features"
                   :key="feature"
-                  class="flex items-start gap-3 text-[0.9375rem] leading-6"
-                  :class="pkg.popular ? 'text-secondary/85' : 'text-primary/80'"
+                  class="flex items-start gap-3 text-[0.9375rem] leading-6 text-primary/80"
                 >
-                  <Icon name="ph:check" class="mt-1 text-info" :class="pkg.popular ? '!text-hot' : ''" size="15" />
+                  <Icon name="ph:check" class="mt-1 text-info" size="15" />
                   {{ feature }}
                 </li>
               </ul>
@@ -666,28 +650,11 @@ onBeforeUnmount(() => heroObserver?.disconnect());
                 :href="`${calBookingUrl}?utm_source=portfolio&utm_medium=pricing&utm_campaign=book_a_call&utm_content=${pkg.book}`"
                 target="_blank"
                 rel="noreferrer"
-                class="btn w-full"
-                :class="pkg.popular ? 'btn-hot !shadow-none' : 'btn-line'"
+                class="btn btn-line w-full"
               >
                 Book a call
               </a>
             </article>
-          </div>
-
-          <!-- ROI : do the math with your own numbers -->
-          <div class="reveal mt-20 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:gap-10">
-            <div>
-              <p class="label text-primary/70">Do the math</p>
-              <h3 class="wd-75 mt-4 text-[1.9rem] font-extrabold leading-[1.05] tracking-tight">
-                What is the copy-paste costing you?
-              </h3>
-              <p class="mt-4 text-sm leading-6 text-primary/70">
-                Typical example for a small team. On the call we'll do this math
-                with your actual numbers. If the automation doesn't pay for
-                itself, I'll tell you not to build it.
-              </p>
-            </div>
-            <RoiCalculator />
           </div>
         </div>
       </section>
@@ -807,7 +774,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
         <div class="mx-auto w-full max-w-page px-5 py-20 sm:px-8 lg:py-28">
           <p class="label text-secondary/70">Start here</p>
           <h2 class="display text-balance mt-7 max-w-[15ch] text-[clamp(3rem,9vw,8rem)]">
-            Bring me the workflow that <span class="stamp">eats your day.</span>
+            Bring me the process that <span class="stamp">costs you the most.</span>
           </h2>
           <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
             <div>
@@ -827,7 +794,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
                 <p class="max-w-xl text-xl leading-8 text-secondary/80">
                   Send a manual process that costs hours, a half-broken system, or
                   an idea with no build yet. You'll get a straight answer on what
-                  to build first.
+                  to build first. I take on a small number of builds at a time.
                 </p>
               </div>
               <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -886,8 +853,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
   }
 }
 
-/* Sized so the longest line ("WORKING DEMO IN 14 DAYS,") spans the content
-   width: five stacked lines on phones, three on wider screens. */
+/* Five stacked lines on phones, two on wider screens. */
 .hero-title {
   font-size: 14.4vw;
 }
@@ -895,48 +861,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
 @media (min-width: 640px) {
   .hero-title {
     /* the vh term keeps the demo in view on short laptop screens */
-    /* sized to the longest line, "PRODUCTION AI ENGINEERING." (10.95em wide) */
     font-size: min(8.15vw, 6.7rem, 15.5vh);
-  }
-}
-
-/* The orange block wipes in behind text that is already painted, so the
-   headline (the LCP element) is never hidden waiting for an animation. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-stamp {
-    animation: stamp-in 700ms cubic-bezier(0.65, 0, 0.2, 1) 250ms backwards;
-  }
-
-  .status-ping {
-    animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-}
-
-@keyframes stamp-in {
-  from {
-    background-size: 0% 100%;
-  }
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-.hero-stamp {
-  background-color: transparent;
-  background-image: linear-gradient(rgb(var(--c-hot)), rgb(var(--c-hot)));
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-@keyframes status-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
   }
 }
 </style>
