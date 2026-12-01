@@ -117,7 +117,18 @@ const caseStudies = [
   {
     result: "2M+ calls a day, up to 200K an hour",
     title: "A CRM that runs a live AI calling floor",
-    text: "Lead developer since June 2025, at my employer, for a confidential client: SuiteCRM 8.8 rebuilt as the control panel for a live AI calling operation, with 13 custom modules for agents, voices, scripts, campaigns, servers and calls. It keeps a 54.9M-row (183 GB) live call table fast, and ran 1,320 AI voice-agent seats on 69 servers for 15 clients at the start of 2026.",
+    text: "Lead developer since June 2025, at my employer, for a confidential client: SuiteCRM 8.8 rebuilt as the control panel for a live AI calling operation, with 13 custom modules for agents, voices, scripts, campaigns, servers and calls. It keeps a 54.9M-row (183 GB) live call table fast.",
+    href: "/projects/",
+  },
+  // Restates the "Real-time AI voice-agent platform" card in data/projects.ts
+  // (the owner's own copy); he chose to show the stack here on 2026-10-15. On
+  // 2026-12-01 he agreed to replace the undated "Thousands of live calls, no
+  // human agent" with the deck's seat count. That count is a snapshot from the
+  // operation's own sheet at the start of 2026, so keep the date with it.
+  {
+    result: "1,320 AI voice-agent seats, start of 2026",
+    title: "AI voice agents on self-hosted GPUs",
+    text: "Voice bots on FreeSWITCH that handle live phone calls in real time, with Whisper, F5-TTS and Qwen (vLLM) running on self-hosted GPU servers: transcription, voicemail detection, dynamic call flows and live transfers. At the start of 2026 the operation ran 1,320 AI voice-agent seats on 69 servers for 15 clients.",
     href: "/projects/",
   },
   {
@@ -131,14 +142,6 @@ const caseStudies = [
     title: "Call tracking for pay-per-call",
     text: "Teleflows is a Ringba-style pay-per-call platform built by a team of six at my company. My part: conversion postbacks with rate limits, no duplicates and a receipt for each sale; Telnyx tracking numbers assigned to publishers and campaigns and synced to the router; live revenue per campaign with a health status for every buyer; and 18 alert rules on routing and revenue.",
     href: "https://teleflows.io/",
-  },
-  // Restates the "Real-time AI voice-agent platform" card in data/projects.ts
-  // (the owner's own copy); he chose to show the stack here on 2026-10-15.
-  {
-    result: "Thousands of live calls, no human agent",
-    title: "AI voice agents on self-hosted GPUs",
-    text: "Voice bots on FreeSWITCH that handle live phone calls in real time, with Whisper, F5-TTS and Qwen (vLLM) running on self-hosted GPU servers: transcription, voicemail detection, dynamic call flows and live transfers.",
-    href: "/projects/",
   },
   {
     result: "57% → 86% usable AI drafts in 3 weeks",

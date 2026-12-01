@@ -83,14 +83,16 @@ export const projects: Project[] = [
   },
   // Restored 2026-10-15 at the owner's request, exactly as written in July.
   // Shown to every visitor since 2026-12-01: the owner chose to stop hiding
-  // his call-operation work from visitors in Pakistan.
+  // his call-operation work from visitors in Pakistan. Also on 2026-12-01 he
+  // agreed to replace the undated "thousands of live calls ... no human agent"
+  // with the deck's seat count (the operation's own sheet, start of 2026).
   {
     title: 'Real-time AI voice-agent platform',
     category: 'AI',
     tagline: 'Autonomous phone calls on FreeSWITCH + self-hosted GPU inference',
-    result: 'Thousands of live calls handled end to end, no human agent',
+    result: '1,320 AI voice-agent seats at the start of 2026',
     description:
-      'A self-hosted conversational voicebot that autonomously handles thousands of live phone calls in real time. FreeSWITCH handles SIP/RTP and media while a Python engine runs transcription, voicemail detection, dynamic call flows, and live transfers on a self-hosted ASR/VAD/TTS/LLM stack (Whisper, F5-TTS, Qwen via vLLM) across a fleet of Hetzner GPU servers.',
+      'A self-hosted conversational voicebot that autonomously handles live phone calls in real time. FreeSWITCH handles SIP/RTP and media while a Python engine runs transcription, voicemail detection, dynamic call flows, and live transfers on a self-hosted ASR/VAD/TTS/LLM stack (Whisper, F5-TTS, Qwen via vLLM) across a fleet of Hetzner GPU servers. At the start of 2026 the live AI calling operation it serves had 1,320 AI voice-agent seats on 69 servers for 15 clients.',
     tags: ['FreeSWITCH', 'Python', 'vLLM', 'F5-TTS', 'Hetzner GPU'],
   },
   // Added 2026-11-08 at the owner's request: the owner is lead developer of this platform.
