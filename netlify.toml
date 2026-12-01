@@ -17,6 +17,29 @@
   function = "geo-hide"
   path = "/projects/"
 
+# Tracked links in posts and emails (Odoo link tracker, Solvrane marketing stack):
+# shahabgohar.dev/r/<code> forwards the browser to solvrane.com/r/<code>, where Odoo
+# counts the click and redirects to the target page with utm_* added. A redirect,
+# not a proxy (status 200), so Odoo sees each visitor's own IP and country.
+[[redirects]]
+  from = "/r/*"
+  to = "https://solvrane.com/r/:splat"
+  status = 302
+  force = true
+
+# The pitch deck, shared as a link after a prospect replies (never in cold emails).
+[[redirects]]
+  from = "/deck"
+  to = "/shahab-gohar-ai-engineering.pdf"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/shahab-gohar-ai-engineering.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=3600"
+
 # Fingerprinted build output and versioned fonts never change under the same
 # URL, so browsers may keep them for a year without revalidating.
 [[headers]]
