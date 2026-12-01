@@ -2,8 +2,14 @@
 
 // Runs before first paint so a saved dark-mode choice never flashes light.
 // Light is the brand default; nothing here follows the OS preference.
+// Preview only: ?look=deck switches this tab to the outreach deck's look
+// (navy, gold, Inter) and ?look=site switches back. Its fonts load from Google
+// only in that preview; self-host them before the look becomes the default.
 const themeBootScript =
-  "(function(){try{var t=localStorage.getItem('shahab-theme');if(t==='myDark'||t==='myLight'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})()"
+  "(function(){try{var t=localStorage.getItem('shahab-theme');if(t==='myDark'||t==='myLight'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}" +
+  "try{var q=new URLSearchParams(location.search).get('look');if(q==='deck'||q==='site'){sessionStorage.setItem('shahab-look',q)}" +
+  "if(sessionStorage.getItem('shahab-look')==='deck'){document.documentElement.setAttribute('data-look','deck');var l=document.createElement('link');l.rel='stylesheet';" +
+  "l.href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:opsz,wght@14..32,400..700&display=swap';document.head.appendChild(l)}}catch(e){}})()"
 
 export default defineNuxtConfig({
   devtools: { enabled: true },

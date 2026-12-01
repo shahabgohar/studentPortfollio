@@ -4,7 +4,7 @@ export const useMetaTags = () => {
 
     const route = useRoute()
 
-    const defaultTitle = 'AI Engineer: Agents, RAG & CRM Automation | Shahab Gohar'
+    const defaultTitle = 'AI Engineer: CRM Automation, Call Tracking & AI Agents | Shahab Gohar'
     const defaultDescription =
       'I build the software your operations run on: CRM automation, call tracking, AI call analytics and AI agents. A working demo on your own data by day 14.'
     const defaultKeywords =

@@ -23,6 +23,27 @@ export const projects: Project[] = [
     tags: ['FastAPI', 'Vue 3', 'LiteLLM', 'PostgreSQL', 'HubSpot'],
     featured: true,
   },
+  // The next four restate the owner's outreach deck (2026-12-01), which takes its
+  // figures from each system's own logs, exports, audits and tests. Keep client
+  // names out, and keep the "offline test" wording on the intent-model figure.
+  {
+    title: 'Front-desk AI for a private healthcare provider',
+    category: 'AI',
+    tagline: 'AI drafts every reply; staff approve and send',
+    result: '57% → 86% of AI drafts usable as written, after 3 weeks of audits',
+    description:
+      "Built and run by me alone since June 2026. An agent reads the full chat, the client's bookings and payments and the clinic's facts, plus voice notes and PDFs, then drafts each reply in the CRM for staff to send. It alerts staff at once to risky or crisis messages and hands tricky cases to a person with a reason. About half of front-desk replies are now the AI draft, at $0.04 per email draft, and 86% of new CRM deals are created automatically (244 of 285 in 14 days).",
+    tags: ['AI agents', 'CRM', 'Stripe', 'Xero'],
+  },
+  {
+    title: 'AI call analytics on a live calling operation',
+    category: 'AI',
+    tagline: 'Every call labelled: intent, voicemail, dead air, hang-up, trap line',
+    result: '831,510 trap numbers found in call data, now blocked before redial',
+    description:
+      "On an operation running 2M+ calls a day, 19.8% of one day's 1.47M calls hit trap lines (5% to 38% by campaign; 1.1% on another day). Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows. Grouping 100 flagged agents into 36 checks cut QA listening by 64% and found 8 bad voice and script pairs across 45 agents. In one day, 1,170 call outcomes were corrected, including 864 calls marked 'voicemail' that were trap lines. The intent model scored 90% accuracy at 0.4 s in an offline test before it went live.",
+    tags: ['Python', 'LLM classification', 'MySQL', 'Dashboards'],
+  },
   {
     title: 'AI content pipeline',
     category: 'AI',
@@ -74,15 +95,26 @@ export const projects: Project[] = [
   },
   // Added 2026-11-08 at the owner's request: the owner is lead developer of this platform.
   // The client is confidential: never name it, link its domain or name its market.
-  // Features only restate what the platform publishes; nothing from its unreleased
-  // revamp plan.
+  // The rebuild figures restate his outreach deck (2026-12-01), where he says the
+  // rebuilt platform is live in production; no screen or client counts exist.
   {
     title: 'Cloud digital signage platform',
     category: 'Full-stack',
-    tagline: 'Screens that change content on their own',
+    tagline: 'An AI-first signage SaaS, rebuilt in 15 days',
+    result: 'Rebuilt in 15 days with 5,000+ automated tests, live in production',
     description:
-      'Lead developer across the whole platform for a cloud signage product. Content is scheduled by day, time and date. Android and LG webOS players keep playing offline. Canva designs sync to playlists. One dashboard shows live status, connection health and remote screenshots, and proof-of-play and uptime reports export to PDF and Excel.',
-    tags: ['Android', 'LG webOS', 'Scheduling', 'Canva', 'Reporting'],
+      'Lead developer across the whole platform, rebuilt as one multi-tenant platform for every customer plus a new Android player: 191 commits in 15 days, all mine, built with AI coding agents. Its AI writes screen content, then checks it at every screen size, old TVs included, before it can play. Four screen types run from one backend, down to 2018 LG TVs, and new content reaches a screen 2.9 s after it is published, with a screenshot back. Players keep playing offline, and proof-of-play and uptime reports export to PDF and Excel.',
+    tags: ['Android', 'LG webOS', 'AI agents', 'Multi-tenant', 'Reporting'],
+  },
+  {
+    title: 'Pay-per-call call tracking (Teleflows)',
+    category: 'Full-stack',
+    tagline: 'Every call to the buyer who pays',
+    result: 'My part of a platform built by a team of six',
+    description:
+      'Teleflows is a Ringba-style pay-per-call platform built by a team of six at my company. My part: conversion postbacks that buyers send securely, with rate limits, no duplicates and a receipt for each one; tracking numbers bought through Telnyx, assigned to publishers and campaigns and synced to the router; live revenue per campaign with a health status for every buyer; and 18 alert rules on routing and revenue, so problems show before payouts go wrong.',
+    tags: ['FreeSWITCH', 'Telnyx', 'Go', 'Kafka', 'TimescaleDB', 'FastAPI', 'Vue'],
+    href: 'https://teleflows.io/',
   },
   {
     title: 'Call-tracking & analytics platform',
@@ -101,6 +133,18 @@ export const projects: Project[] = [
     description:
       'A multi-tenant digital signage platform for designing multi-zone layouts, managing media, and scheduling content across a fleet of networked displays. Built the CodeIgniter/MySQL sync APIs and multi-tenant backend, a jQuery admin dashboard with a drag-and-drop layout editor and resumable uploads, and native Windows (.NET/WPF) and Android (Java) players that sync in real time with the CMS.',
     tags: ['PHP', 'CodeIgniter', 'MySQL', '.NET/WPF', 'Java'],
+  },
+  // Restates the owner's outreach deck (2026-12-01). Employer work, shown with the
+  // employer's agreement; the operation's client stays unnamed. The seat and
+  // server counts are a snapshot from the start of 2026, so keep the date.
+  {
+    title: 'CRM for a live AI calling operation',
+    category: 'CRM & automation',
+    tagline: 'SuiteCRM 8.8, rebuilt as the control panel for an AI calling floor',
+    result: '2M+ calls a day, up to 200K an hour at peak',
+    description:
+      'Lead developer since June 2025, at my employer, for a confidential client. 13 custom CRM modules cover AI agents, voices, scripts, prompts, campaigns, servers, calls and the archive. Voices are generated and cloned through ElevenLabs and Fish Audio and converted to 8 kHz for phone audio, and a control center spreads phone lines across campaigns and servers and logs every change. Nightly archiving keeps a 54.9M-row (183 GB) live call table fast. At the start of 2026 it ran 1,320 AI voice-agent seats on 69 servers for 15 clients.',
+    tags: ['SuiteCRM 8.8', 'ViciDial', 'FreeSWITCH', 'ElevenLabs', 'MySQL'],
   },
   // Description is the owner's own wording (2026-09-25). The system is built for
   // Ireland and the UK (EUR/GBP, one Stripe account per region) and more

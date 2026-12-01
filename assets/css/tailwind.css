@@ -368,3 +368,158 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ *  Preview only: the outreach deck's look (dark navy, gold, Inter).
+ *  On with ?look=deck (boot script in nuxt.config.ts); the paper-and-ink
+ *  design stays the default until the owner picks one.
+ *  Contrast (WCAG 2.2): text #F2EEE6 is 14.6-16.6:1 on the navy surfaces and
+ *  gold #DDAC52 is about 8:1, so gold is fine as small text on navy. Gold on
+ *  the light paper blocks is only 1.9:1, so accents there use bronze #855F1A
+ *  (5.0:1) instead. Decorative rules stay faint; form fields get #5C687C.
+ * ------------------------------------------------------------------ */
+html[data-look='deck'] {
+  --c-ink: 242 238 230;
+  --c-paper: 11 15 21;
+  --c-raised: 22 29 40;
+  --c-well: 19 26 37;
+  --c-signal: 221 172 82;
+  --c-hot: 217 169 78;
+  --c-on-hot: 16 22 31;
+  --c-go: 110 200 150;
+  color-scheme: dark;
+}
+
+html[data-look='deck'] body,
+html[data-look='deck'] .font-inter,
+html[data-look='deck'] .font-sans {
+  font-family: 'Inter', 'Archivo Fallback', system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+html[data-look='deck'] .display,
+html[data-look='deck'] .font-grotesk,
+html[data-look='deck'] h1,
+html[data-look='deck'] h2,
+html[data-look='deck'] h3 {
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-stretch: normal;
+  font-weight: 600;
+  text-transform: none;
+}
+
+html[data-look='deck'] .display {
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+html[data-look='deck'] h2,
+html[data-look='deck'] h3,
+html[data-look='deck'] .font-grotesk {
+  letter-spacing: -0.022em;
+}
+
+html[data-look='deck'] [class*='wd-'] {
+  font-stretch: normal;
+}
+
+html[data-look='deck'] .label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-stretch: normal;
+  letter-spacing: 0.14em;
+}
+
+html[data-look='deck'] .mono,
+html[data-look='deck'] .font-ibmMono {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-stretch: normal;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-look='deck'] .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gold words instead of orange blocks; bronze on the light blocks. */
+html[data-look='deck'] .stamp {
+  background: none;
+  color: rgb(var(--c-signal));
+  padding: 0;
+  line-height: inherit;
+}
+
+html[data-look='deck'] .bg-primary .stamp {
+  color: #855f1a;
+}
+
+/* The write-gate tape stays, quieter. */
+html[data-look='deck'] .hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--c-hot) / 0.75) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* Hairlines: faint on navy, like the deck's #263142 dividers. */
+html[data-look='deck'] .border-primary {
+  --tw-border-opacity: 0.16;
+}
+
+html[data-look='deck'] input,
+html[data-look='deck'] textarea,
+html[data-look='deck'] select {
+  border-color: #5c687c;
+}
+
+html[data-look='deck'] .hover\:bg-primary:hover {
+  background-color: rgb(var(--c-raised));
+}
+
+html[data-look='deck'] .hover\:text-secondary:hover {
+  color: rgb(var(--c-ink));
+}
+
+/* No offset shadows, sentence-case buttons. */
+html[data-look='deck'] [class*='shadow-['] {
+  box-shadow: none !important;
+}
+
+html[data-look='deck'] .btn {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-stretch: normal;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  border-radius: 6px;
+  border-width: 1px;
+  border-color: rgb(var(--c-ink) / 0.35);
+}
+
+html[data-look='deck'] .btn-hot {
+  background-color: rgb(var(--c-hot));
+  border-color: rgb(var(--c-hot));
+  color: rgb(var(--c-on-hot));
+  box-shadow: none;
+}
+
+html[data-look='deck'] .btn-hot:hover {
+  background-color: #e4b866;
+  border-color: #e4b866;
+  color: rgb(var(--c-on-hot));
+  box-shadow: none;
+}
+
+html[data-look='deck'] .btn-line:hover,
+html[data-look='deck'] .btn-ink {
+  background-color: rgb(var(--c-raised));
+  color: rgb(var(--c-ink));
+}
+
+html[data-look='deck'] .hero-title {
+  font-size: clamp(2.75rem, 6.4vw, 5.6rem);
+  line-height: 1.02;
+}

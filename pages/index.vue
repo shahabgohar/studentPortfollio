@@ -14,12 +14,13 @@ const NuxtLinkComp = resolveComponent("NuxtLink");
 const showFloatBtnFlg = ref(false);
 
 // The track record as a key-specifications table. Every value and note here
-// restates something the site already said; do not add new claims.
+// restates the owner's copy (the site, or his December 2026 outreach deck);
+// do not add new claims.
 const specs = [
-  { param: "Client rating", value: "5.0", unit: "/ 5.0", cond: "Average across 36 client reviews" },
+  { param: "Calls through a CRM I lead", value: "2M+", unit: "a day", cond: "Up to 200K an hour at peak, on a live AI calling operation" },
+  { param: "Client rating", value: "5.0", unit: "/ 5.0", cond: "36 client reviews, from clients in 10 countries" },
   { param: "Time to a working demo", value: "14", unit: "days", cond: "Running on your real data, not a mock-up" },
   { param: "Unintended writes", value: "0", unit: "", cond: "Live WhatsApp-to-CRM system, in production" },
-  { param: "Countries served", value: "10", unit: "", cond: "Including the US, the UK, and Germany" },
   { param: "Shipping software", value: "5+", unit: "years", cond: "" },
   { param: "Pricing model", value: "Fixed", unit: "", cond: "One written quote before work starts. Never hourly" },
 ];
@@ -30,7 +31,16 @@ const specs = [
 // gates, safety auditing and cost ceilings are from his resume; the Store
 // add-ons were built at Esper Solutions and are published under that name.
 // Odoo modules were added at his request (2026-10-06); he builds on Odoo 19.
+// Call operations were added from his outreach deck (2026-12-01).
 const services = [
+  {
+    kind: "Build",
+    title: "Call tracking, analytics & voice AI",
+    summary:
+      "Software for live calling operations: pay-per-call tracking with postbacks and buyer health, AI that labels every call and shows what to fix, and the CRM that runs a floor of AI voice agents.",
+    proof: "More than 2 million calls a day run through a CRM I lead.",
+    stack: "SuiteCRM, FreeSWITCH, ViciDial, Telnyx, FastAPI, Vue",
+  },
   {
     kind: "Build",
     title: "AI engineering",
@@ -99,12 +109,28 @@ const buildSteps = [
   },
 ];
 
+// The first rows restate the owner's outreach deck (December 2026), which takes
+// its figures from each system's own logs, exports and tests. Employer and team
+// work says so, client names stay out, and the signage client must not be
+// identifiable (no name, domain or market).
 const caseStudies = [
   {
-    result: "0 unintended writes in production",
-    title: "WhatsApp leads become CRM deals, no human in the loop",
-    text: "Reads inbound WhatsApp chats and turns them into structured, deduplicated CRM deals. A provider-agnostic LLM engine extracts 13 fields per conversation behind a fail-closed write gate.",
+    result: "2M+ calls a day, up to 200K an hour",
+    title: "A CRM that runs a live AI calling floor",
+    text: "Lead developer since June 2025, at my employer, for a confidential client: SuiteCRM 8.8 rebuilt as the control panel for a live AI calling operation, with 13 custom modules for agents, voices, scripts, campaigns, servers and calls. It keeps a 54.9M-row (183 GB) live call table fast, and ran 1,320 AI voice-agent seats on 69 servers for 15 clients at the start of 2026.",
     href: "/projects/",
+  },
+  {
+    result: "19.8% of one day's calls hit trap lines",
+    title: "AI call analytics that drive fixes",
+    text: "On the same operation, the AI labels every call: intent, voicemail, dead air, hang-up, trap line. On one day 19.8% of 1.47M calls hit trap lines (5% to 38% by campaign, and 1.1% on another day), and the 831,510 trap numbers found in call data are now blocked before they are dialled again. Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows, and grouping 100 flagged agents into 36 checks cut QA listening by 64%.",
+    href: "/projects/",
+  },
+  {
+    result: "18 alert rules before payouts go wrong",
+    title: "Call tracking for pay-per-call",
+    text: "Teleflows is a Ringba-style pay-per-call platform built by a team of six at my company. My part: conversion postbacks with rate limits, no duplicates and a receipt for each sale; Telnyx tracking numbers assigned to publishers and campaigns and synced to the router; live revenue per campaign with a health status for every buyer; and 18 alert rules on routing and revenue.",
+    href: "https://teleflows.io/",
   },
   // Restates the "Real-time AI voice-agent platform" card in data/projects.ts
   // (the owner's own copy); he chose to show the stack here on 2026-10-15.
@@ -115,16 +141,16 @@ const caseStudies = [
     href: "/projects/",
   },
   {
-    result: "100+ Xero invoices in the first month",
-    title: "Bookings matched to payments, then invoiced in Xero",
-    text: "Mirrors each practitioner's Google Calendar, matches every booking to its Stripe payment across multiple accounts and currencies, produces the clinic's monthly settlement record and auto-generates the Xero invoices. It runs unattended in production, with a human-in-the-loop dashboard for the ambiguous cases.",
+    result: "57% → 86% usable AI drafts in 3 weeks",
+    title: "A front desk where AI drafts every reply",
+    text: "For a private healthcare provider, built and run by me alone: an agent reads the chat, the client's bookings and payments and the clinic's facts, drafts each reply in the CRM for staff to send, and hands risky messages to a person at once. About half of front-desk replies are now the AI draft, at about $0.04 per email draft. Every chat, email, form and call becomes a CRM deal (244 of 285 were created automatically in 14 days, and the WhatsApp-to-CRM engine has made 0 unintended writes), and bookings are matched to Stripe payments and invoiced in Xero: 100+ invoices in the first month.",
     href: "/projects/",
   },
   {
-    result: "Agents and RAG live in production",
-    title: "Campaign data into expert-reviewed articles",
-    text: "A full-stack AI pipeline (FastAPI, Vue 3, PostgreSQL, LangChain) that turns campaign data into reviewed, SEO-ready articles with human approval gates and per-run cost ceilings.",
-    href: "/services/ai-development/",
+    result: "Rebuilt in 15 days, 5,000+ tests",
+    title: "An AI-first signage SaaS, rebuilt and live",
+    text: "For a confidential client: one multi-tenant platform for every customer plus a new Android player, 191 commits in 15 days, all mine, built with AI coding agents. Its AI writes screen content, then checks it at every screen size, down to 2018 LG TVs, before it can play. Four screen types run from one backend, and new content reaches a screen 2.9 s after it is published, with a screenshot back.",
+    href: "/projects/",
   },
   {
     result: "Reproducible in 1 command",

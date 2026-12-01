@@ -7,10 +7,10 @@ export const useJsonLd = () => {
     '@id': `${siteUrl}/#person`,
     name: 'Shahab Gohar',
     url: siteUrl,
-    jobTitle: 'AI Solution Engineer & Full-Stack Developer',
+    jobTitle: 'Full-Stack AI Engineer',
     image: `${siteUrl}/img/shahab-gohar-480.jpg`,
     description:
-      'Solution engineer building custom software, business automation, and AI workflows for companies, founders, and creators, with deep SuiteCRM and Mautic expertise.',
+      'Full-stack AI engineer who builds the software operations run on: CRM automation, call tracking, AI call analytics and AI agents, with deep SuiteCRM expertise.',
     email: 'shahab.developer.work@gmail.com',
     sameAs: [
       'https://www.linkedin.com/in/shahabgohardev/',
@@ -18,6 +18,10 @@ export const useJsonLd = () => {
       'https://dev.to/shahab_gohar_21c3bd70019a'
     ],
     knowsAbout: [
+      'Call tracking',
+      'Pay-per-call platforms',
+      'AI call analytics',
+      'AI voice agents',
       'Solution Engineering',
       'Business Process Automation',
       'Workflow Automation',
