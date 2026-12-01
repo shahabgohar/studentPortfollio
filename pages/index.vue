@@ -124,11 +124,14 @@ const caseStudies = [
   // (the owner's own copy); he chose to show the stack here on 2026-10-15. On
   // 2026-12-01 he agreed to replace the undated "Thousands of live calls, no
   // human agent" with the deck's seat count. That count is a snapshot from the
-  // operation's own sheet at the start of 2026, so keep the date with it.
+  // operation's own sheet at the start of 2026, so keep the date with it. He
+  // then left the wording to me: the deck says voices are generated through
+  // ElevenLabs and Fish Audio, so the row must not imply the whole speech stack
+  // (or all 1,320 seats) runs on self-hosted GPUs.
   {
     result: "1,320 AI voice-agent seats, start of 2026",
-    title: "AI voice agents on self-hosted GPUs",
-    text: "Voice bots on FreeSWITCH that handle live phone calls in real time, with Whisper, F5-TTS and Qwen (vLLM) running on self-hosted GPU servers: transcription, voicemail detection, dynamic call flows and live transfers. At the start of 2026 the operation ran 1,320 AI voice-agent seats on 69 servers for 15 clients.",
+    title: "AI voice agents at call-center scale",
+    text: "Voice bots on FreeSWITCH that handle live phone calls in real time: transcription, voicemail detection, dynamic call flows and live transfers. Whisper and Qwen (vLLM) run on self-hosted GPU servers, with voices from F5-TTS, ElevenLabs and Fish Audio. At the start of 2026 the operation ran 1,320 AI voice-agent seats on 69 servers for 15 clients.",
     href: "/projects/",
   },
   {

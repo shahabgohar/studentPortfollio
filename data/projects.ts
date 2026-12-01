@@ -92,7 +92,7 @@ export const projects: Project[] = [
     tagline: 'Autonomous phone calls on FreeSWITCH + self-hosted GPU inference',
     result: '1,320 AI voice-agent seats at the start of 2026',
     description:
-      'A self-hosted conversational voicebot that autonomously handles live phone calls in real time. FreeSWITCH handles SIP/RTP and media while a Python engine runs transcription, voicemail detection, dynamic call flows, and live transfers on a self-hosted ASR/VAD/TTS/LLM stack (Whisper, F5-TTS, Qwen via vLLM) across a fleet of Hetzner GPU servers. At the start of 2026 the live AI calling operation it serves had 1,320 AI voice-agent seats on 69 servers for 15 clients.',
+      'A self-hosted conversational voicebot that autonomously handles live phone calls in real time. FreeSWITCH handles SIP/RTP and media while a Python engine runs transcription, voicemail detection, dynamic call flows, and live transfers on a self-hosted ASR/VAD/TTS/LLM stack (Whisper, F5-TTS, Qwen via vLLM) across a fleet of Hetzner GPU servers. Voices are also generated and cloned through ElevenLabs and Fish Audio. At the start of 2026 the live AI calling operation it serves had 1,320 AI voice-agent seats on 69 servers for 15 clients.',
     tags: ['FreeSWITCH', 'Python', 'vLLM', 'F5-TTS', 'Hetzner GPU'],
   },
   // Added 2026-11-08 at the owner's request: the owner is lead developer of this platform.
