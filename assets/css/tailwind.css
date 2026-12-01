@@ -408,15 +408,16 @@ html[data-look='deck'] h3 {
   text-transform: none;
 }
 
+/* Inter Tight already sets its own tight spacing; -0.02em is its floor. */
 html[data-look='deck'] .display {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.02;
 }
 
 html[data-look='deck'] h2,
 html[data-look='deck'] h3,
 html[data-look='deck'] .font-grotesk {
-  letter-spacing: -0.022em;
+  letter-spacing: -0.015em;
 }
 
 html[data-look='deck'] [class*='wd-'] {

@@ -142,17 +142,9 @@ export const useJsonLd = () => {
       ]
     },
     areaServed: [
-      { '@type': 'Place', name: 'Worldwide' },
-      { '@type': 'Country', name: 'Spain' },
-      { '@type': 'Country', name: 'Portugal' },
-      { '@type': 'Country', name: 'Mexico' },
-      { '@type': 'Country', name: 'Colombia' },
-      { '@type': 'Country', name: 'Argentina' },
-      { '@type': 'Country', name: 'Chile' },
-      { '@type': 'Country', name: 'Peru' },
       { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'United Kingdom' },
-      { '@type': 'Country', name: 'Germany' }
+      { '@type': 'Place', name: 'European Union' }
     ],
     serviceType: [
       'AI Solution Engineering',

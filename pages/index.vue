@@ -123,7 +123,7 @@ const caseStudies = [
   {
     result: "19.8% of one day's calls hit trap lines",
     title: "AI call analytics that drive fixes",
-    text: "On the same operation, the AI labels every call: intent, voicemail, dead air, hang-up, trap line. On one day 19.8% of 1.47M calls hit trap lines (5% to 38% by campaign, and 1.1% on another day), and the 831,510 trap numbers found in call data are now blocked before they are dialled again. Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows, and grouping 100 flagged agents into 36 checks cut QA listening by 64%.",
+    text: "On the same operation, the AI labels every call: intent, voicemail, dead air, hang-up, trap line. On one day 19.8% of 1.47M calls hit trap lines (5% to 38% by campaign, and 1.1% on another day), and the 831,510 trap numbers found in call data so far are now blocked before they are dialled again. Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows, and grouping 100 flagged agents into 36 checks cut QA listening by 64%.",
     href: "/projects/",
   },
   {
@@ -428,7 +428,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
               </div>
               <p class="mt-6 max-w-md text-xl leading-8 text-primary/80">
                 CRM automation, call tracking, AI call analytics and AI agents.
-                More than 2 million calls a day already run through systems I've built.
+                More than 2 million calls a day run through a CRM I lead.
               </p>
               <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
                 <a :href="calBookingUrl" target="_blank" rel="noreferrer" class="btn btn-hot">

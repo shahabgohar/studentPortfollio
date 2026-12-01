@@ -39,7 +39,7 @@ export const projects: Project[] = [
     title: 'AI call analytics on a live calling operation',
     category: 'AI',
     tagline: 'Every call labelled: intent, voicemail, dead air, hang-up, trap line',
-    result: '831,510 trap numbers found in call data, now blocked before redial',
+    result: '831,510 trap numbers found in call data so far, now blocked before redial',
     description:
       "On an operation running 2M+ calls a day, 19.8% of one day's 1.47M calls hit trap lines (5% to 38% by campaign; 1.1% on another day). Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows. Grouping 100 flagged agents into 36 checks cut QA listening by 64% and found 8 bad voice and script pairs across 45 agents. In one day, 1,170 call outcomes were corrected, including 864 calls marked 'voicemail' that were trap lines. The intent model scored 90% accuracy at 0.4 s in an offline test before it went live.",
     tags: ['Python', 'LLM classification', 'MySQL', 'Dashboards'],
