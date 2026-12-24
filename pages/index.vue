@@ -17,8 +17,7 @@ const showFloatBtnFlg = ref(false);
 // restates the owner's copy (the site, or his December 2026 outreach deck);
 // do not add new claims.
 const specs = [
-  { param: "Calls through a CRM I lead", value: "2M+", unit: "a day", cond: "Up to 200K an hour at peak, on a live AI calling operation" },
-  { param: "Client rating", value: "5.0", unit: "/ 5.0", cond: "36 client reviews, from clients in 10 countries" },
+  { param: "Client rating", value: "5.0", unit: "/ 5.0", cond: "Average across 36 client reviews. Clients in 10 countries" },
   { param: "Time to a working demo", value: "14", unit: "days", cond: "Running on your real data, not a mock-up" },
   { param: "Unintended writes", value: "0", unit: "", cond: "Live WhatsApp-to-CRM system, in production" },
   { param: "Shipping software", value: "5+", unit: "years", cond: "" },
@@ -117,6 +116,7 @@ const caseStudies = [
   {
     result: "2M+ calls a day, up to 200K an hour",
     title: "A CRM that runs a live AI calling floor",
+    short: "SuiteCRM 8.8 rebuilt as the control panel for a live AI calling operation. I am the lead developer.",
     text: "Lead developer since June 2025, at my employer, for a confidential client: SuiteCRM 8.8 rebuilt as the control panel for a live AI calling operation, with 13 custom modules for agents, voices, scripts, campaigns, servers and calls. It keeps a 54.9M-row (183 GB) live call table fast.",
     href: "/projects/",
   },
@@ -131,46 +131,62 @@ const caseStudies = [
   {
     result: "1,320 AI voice-agent seats, start of 2026",
     title: "AI voice agents at call-center scale",
+    short: "Voice bots that hold live phone calls, spot voicemail and transfer to a person.",
     text: "Voice bots on FreeSWITCH that handle live phone calls in real time: transcription, voicemail detection, dynamic call flows and live transfers. Whisper and Qwen (vLLM) run on self-hosted GPU servers, with voices from F5-TTS, ElevenLabs and Fish Audio. At the start of 2026 the operation ran 1,320 AI voice-agent seats on 69 servers for 15 clients.",
     href: "/projects/",
   },
   {
-    result: "19.8% of one day's calls hit trap lines",
+    result: "36 s → 2.8 s supervisor dashboards",
     title: "AI call analytics that drive fixes",
+    short: "AI labels every call, supervisors see what to fix, and 831,510 trap numbers found so far are blocked before redial.",
     text: "On the same operation, the AI labels every call: intent, voicemail, dead air, hang-up, trap line. On one day 19.8% of 1.47M calls hit trap lines (5% to 38% by campaign, and 1.1% on another day), and the 831,510 trap numbers found in call data so far are now blocked before they are dialled again. Supervisor dashboards went from 36 s to 2.8 s on 8.7M call rows, and grouping 100 flagged agents into 36 checks cut QA listening by 64%.",
     href: "/projects/",
   },
   {
     result: "18 alert rules before payouts go wrong",
     title: "Call tracking for pay-per-call",
+    short: "My part of a platform built by a team of six: postbacks, tracking numbers, live revenue and alerts.",
     text: "Teleflows is a Ringba-style pay-per-call platform built by a team of six at my company. My part: conversion postbacks with rate limits, no duplicates and a receipt for each sale; Telnyx tracking numbers assigned to publishers and campaigns and synced to the router; live revenue per campaign with a health status for every buyer; and 18 alert rules on routing and revenue.",
     href: "https://teleflows.io/",
   },
   {
     result: "57% → 86% usable AI drafts in 3 weeks",
     title: "A front desk where AI drafts every reply",
+    short: "For a private healthcare provider, built and run by me alone. AI drafts, staff approve and send.",
     text: "For a private healthcare provider, built and run by me alone: an agent reads the chat, the client's bookings and payments and the clinic's facts, drafts each reply in the CRM for staff to send, and hands risky messages to a person at once. About half of front-desk replies are now the AI draft, at about $0.04 per email draft. Every chat, email, form and call becomes a CRM deal (244 of 285 were created automatically in 14 days, and the WhatsApp-to-CRM engine has made 0 unintended writes), and bookings are matched to Stripe payments and invoiced in Xero: 100+ invoices in the first month.",
     href: "/projects/",
   },
   {
     result: "Rebuilt in 15 days, 5,000+ tests",
     title: "An AI-first signage SaaS, rebuilt and live",
+    short: "For a confidential client: one platform for every customer plus a new Android player, live in production.",
     text: "For a confidential client: one multi-tenant platform for every customer plus a new Android player, 191 commits in 15 days, all mine, built with AI coding agents. Its AI writes screen content, then checks it at every screen size, down to 2018 LG TVs, before it can play. Four screen types run from one backend, and new content reaches a screen 2.9 s after it is published, with a screenshot back.",
     href: "/projects/",
   },
   {
     result: "Reproducible in 1 command",
     title: "Enterprise SuiteCRM migration with a modern UI",
+    short: "A brittle deployment moved to versioned Docker Compose, with SSO and six languages.",
     text: "Moved a brittle deployment onto versioned Docker Compose with SSO, calendar sync, and 6-language localization. Operations now run with a single command.",
     href: "/blogs/suitecrm-migration-european-textile-company/",
   },
   {
     result: "Quote to invoice, zero re-entry",
     title: "Sales workflow automation for a US client",
+    short: "The sales team stopped re-typing the same data three times. The client review came back 5.0.",
     text: "Automated the quote, order, and invoice pipeline so the sales team stopped re-typing the same data three times. The client review came back 5.0.",
     href: "/blogs/suitecrm-quote-order-invoice-detection/",
   },
 ];
+
+// The three builds with a before and after worth drawing. The rest stay rows.
+const featuredTitles = [
+  "A front desk where AI drafts every reply",
+  "AI call analytics that drive fixes",
+  "An AI-first signage SaaS, rebuilt and live",
+];
+const [frontDesk, analytics, signage] = featuredTitles.map((t) => caseStudies.find((c) => c.title === t)!);
+const otherWork = caseStudies.filter((c) => !featuredTitles.includes(c.title));
 
 const packages = [
   {
@@ -248,8 +264,9 @@ const products = [
 ];
 
 // Two written references from former/current employers (quoted verbatim from
-// the signed letters, dated as stated) and one client review. Do not edit the
-// quotes; the letters are the source of truth and referees may be contacted.
+// the signed letters, dated as stated) and one client review, quoted from the
+// public review itself. Do not edit the quotes; the letters and the review are
+// the source of truth and referees may be contacted.
 const testimonials = [
   {
     client: "Motoki Aoki",
@@ -270,7 +287,7 @@ const testimonials = [
     detail: "Client, Germany. CRM & automation",
     source: "One of 36 client reviews, 5.0 average.",
     quote:
-      "Proactive, communicative, and deeply committed to the best result. A true star who will fight for your success.",
+      "My request was not so easy to solve and I really could feel that Shahab wanted to bring his best - which he did. […] If you want to have a true coding star that will fight for your result - here you are.",
   },
 ];
 
@@ -373,7 +390,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
 
     <button
       v-if="showFloatBtnFlg"
-      class="fixed bottom-5 right-5 z-50 grid h-11 w-11 place-items-center border border-primary bg-secondary text-primary shadow-[4px_4px_0_rgb(var(--c-ink))] transition-colors hover:bg-hot hover:text-[rgb(var(--c-on-hot))]"
+      class="fixed bottom-5 right-5 z-50 hidden h-11 w-11 place-items-center border border-primary bg-secondary text-primary shadow-[4px_4px_0_rgb(var(--c-ink))] transition-colors hover:bg-hot hover:text-[rgb(var(--c-on-hot))] sm:grid"
       aria-label="Scroll to top"
       @click="scrollToTop"
     >
@@ -433,15 +450,15 @@ onBeforeUnmount(() => heroObserver?.disconnect());
                 </div>
               </div>
               <p class="mt-6 max-w-md text-xl leading-8 text-primary/80">
-                CRM automation, call tracking, AI call analytics and AI agents.
-                More than 2 million calls a day run through a CRM I lead.
+                CRM automation, call tracking, AI call analytics and AI agents,
+                at a fixed price, with a working demo on your own data by day 14.
               </p>
               <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
                 <a :href="calBookingUrl" target="_blank" rel="noreferrer" class="btn btn-hot">
-                  Book a call
+                  Book a 30-minute call
                 </a>
-                <a href="#Work" class="link-arrow">
-                  See the work
+                <a href="#Start" class="link-arrow">
+                  Find your starting point
                   <Icon name="ph:arrow-down" size="16" />
                 </a>
               </div>
@@ -480,6 +497,26 @@ onBeforeUnmount(() => heroObserver?.disconnect());
         </div>
       </section>
 
+      <!-- SCALE : the daily call volume, one dot per call -->
+      <CallStream />
+
+      <!-- START : pick the problem, get a package, a price and the closest build -->
+      <section id="Start" class="border-b border-primary py-16 lg:py-20">
+        <div class="mx-auto w-full max-w-page px-5 sm:px-8">
+          <SectionHead kicker="Start" title="What is slowing you down?">
+            <p>
+              Pick the closest one. You get a starting point, a starting price
+              and the most similar thing I have built.
+            </p>
+          </SectionHead>
+          <StartFinder class="mt-12" :packages="packages" :booking-url="calBookingUrl" />
+          <p class="mt-5 max-w-2xl text-[0.9375rem] leading-6 text-primary/70">
+            Exact quote after the first call. If a build won't pay for itself,
+            I'll tell you not to do it.
+          </p>
+        </div>
+      </section>
+
       <!-- SPECS : the track record as a datasheet table -->
       <section aria-labelledby="specs-title" class="border-b border-primary">
         <div class="mx-auto grid w-full max-w-page gap-x-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
@@ -507,8 +544,115 @@ onBeforeUnmount(() => heroObserver?.disconnect());
         </div>
       </section>
 
-      <!-- SERVICES : index rows -->
-      <section id="Services" class="border-b border-primary py-20 lg:py-28">
+      <!-- WORK : three builds drawn, the rest as rows with the detail folded -->
+      <section id="Work" class="border-b border-primary py-16 lg:py-20">
+        <div class="mx-auto w-full max-w-page px-5 sm:px-8">
+          <SectionHead kicker="Work" title="Recent builds, measured by what they changed." />
+
+          <div class="mt-14 grid gap-px border border-primary bg-primary lg:grid-cols-2">
+            <article class="grid gap-x-12 gap-y-8 bg-secondary p-6 sm:p-10 lg:col-span-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+              <div>
+                <h3 class="wd-75 text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold leading-[1.03] tracking-tight">{{ frontDesk.title }}</h3>
+                <p class="mt-4 text-lg leading-7 text-primary/80">{{ frontDesk.short }}</p>
+                <details class="more mt-5">
+                  <summary>The full story</summary>
+                  <p class="mt-3 leading-7 text-primary/75">{{ frontDesk.text }}</p>
+                </details>
+              </div>
+              <figure>
+                <div class="grid grid-cols-2 gap-6 sm:gap-10">
+                  <div v-for="w in [{ n: 57, when: 'At the start' }, { n: 86, when: 'After 3 weeks' }]" :key="w.n">
+                    <p class="display tabular text-[clamp(3.25rem,7vw,5.5rem)]">{{ w.n }}%</p>
+                    <p class="mt-2 text-[0.9375rem] text-primary/75">{{ w.when }}</p>
+                    <div class="mt-4 grid grid-cols-10 gap-[3px]" aria-hidden="true">
+                      <span v-for="c in 100" :key="c" class="aspect-square" :class="c <= w.n ? 'bg-hot' : 'bg-primary/15'"></span>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="mt-4 text-[0.9375rem] leading-6 text-primary/75">AI drafts usable as written, out of every 100.</figcaption>
+              </figure>
+            </article>
+
+            <article class="flex flex-col bg-secondary p-6 sm:p-10">
+              <h3 class="wd-75 text-[clamp(1.75rem,2.7vw,2.25rem)] font-extrabold leading-[1.05] tracking-tight">{{ analytics.title }}</h3>
+              <p class="mt-4 leading-7 text-primary/80">{{ analytics.short }}</p>
+              <figure class="mt-8">
+                <figcaption class="text-[0.9375rem] leading-6 text-primary/75">Supervisor dashboard load time, on 8.7M call rows</figcaption>
+                <dl class="mt-4 grid gap-4">
+                  <div v-for="b in [{ k: 'Before', v: '36 s', w: 100, c: 'bg-primary/30' }, { k: 'After', v: '2.8 s', w: 7.78, c: 'bg-hot' }]" :key="b.k">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <dt class="text-[0.9375rem]">{{ b.k }}</dt>
+                      <dd class="display tabular text-4xl !normal-case">{{ b.v }}</dd>
+                    </div>
+                    <div class="mt-1.5 h-5" :class="b.c" :style="{ width: `${b.w}%` }" aria-hidden="true"></div>
+                  </div>
+                </dl>
+              </figure>
+              <details class="more mt-7">
+                <summary>The full story</summary>
+                <p class="mt-3 leading-7 text-primary/75">{{ analytics.text }}</p>
+              </details>
+            </article>
+
+            <article class="flex flex-col bg-secondary p-6 sm:p-10">
+              <h3 class="wd-75 text-[clamp(1.75rem,2.7vw,2.25rem)] font-extrabold leading-[1.05] tracking-tight">{{ signage.title }}</h3>
+              <p class="mt-4 leading-7 text-primary/80">{{ signage.short }}</p>
+              <figure class="mt-8">
+                <div class="grid grid-cols-[repeat(15,minmax(0,1fr))] gap-[3px]" aria-hidden="true">
+                  <span v-for="d in 15" :key="d" class="h-12 bg-hot"></span>
+                </div>
+                <figcaption class="mt-2 text-[0.9375rem] leading-6 text-primary/75">Rebuilt in 15 days</figcaption>
+                <dl class="mt-6 grid grid-cols-3 gap-4 border-t border-primary/20 pt-5">
+                  <div v-for="n in [{ v: '191', k: 'commits, all mine' }, { v: '5,000+', k: 'automated tests' }, { v: '2.9 s', k: 'from publish to screen' }]" :key="n.k" class="flex flex-col-reverse justify-end">
+                    <dt class="mt-1.5 text-sm leading-5 text-primary/75">{{ n.k }}</dt>
+                    <dd class="display tabular text-[clamp(1.9rem,3.6vw,2.75rem)] !normal-case">{{ n.v }}</dd>
+                  </div>
+                </dl>
+              </figure>
+              <details class="more mt-7">
+                <summary>The full story</summary>
+                <p class="mt-3 leading-7 text-primary/75">{{ signage.text }}</p>
+              </details>
+            </article>
+          </div>
+
+          <ul class="mt-12 border-t border-primary">
+            <li
+              v-for="item in otherWork"
+              :key="item.title"
+              class="grid gap-x-10 gap-y-3 border-b border-primary/20 py-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+            >
+              <p class="display text-[1.65rem] leading-[0.95] text-info lg:max-w-[17ch]">{{ item.result }}</p>
+              <div>
+                <h3 class="wd-75 text-[1.6rem] font-extrabold leading-[1.08] tracking-tight">{{ item.title }}</h3>
+                <p class="mt-2 max-w-2xl leading-7 text-primary/80">{{ item.short }}</p>
+                <details class="more mt-3">
+                  <summary>The full story</summary>
+                  <p class="mt-3 max-w-2xl leading-7 text-primary/75">{{ item.text }}</p>
+                  <component
+                    :is="item.href.startsWith('http') ? 'a' : NuxtLinkComp"
+                    v-if="item.href !== '/projects/'"
+                    :href="item.href.startsWith('http') ? item.href : undefined"
+                    :to="item.href.startsWith('http') ? undefined : item.href"
+                    class="link-arrow mt-3"
+                  >
+                    {{ item.href.startsWith('http') ? 'Visit Teleflows' : 'Read the case study' }}
+                    <Icon name="ph:arrow-right" size="16" />
+                  </component>
+                </details>
+              </div>
+            </li>
+          </ul>
+
+          <NuxtLink to="/projects/" class="link-arrow mt-10">
+            View all projects
+            <Icon name="ph:arrow-right" size="18" />
+          </NuxtLink>
+        </div>
+      </section>
+
+      <!-- SERVICES : compact grid -->
+      <section id="Services" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="Services" title="One engineer. The whole build.">
             <p>
@@ -525,43 +669,21 @@ onBeforeUnmount(() => heroObserver?.disconnect());
             </p>
           </SectionHead>
 
-          <ol class="-mx-5 mt-14 border-t border-primary sm:-mx-8">
-            <li v-for="service in services" :key="service.title" class="reveal border-b border-primary/20">
-              <component
-                :is="service.to ? NuxtLinkComp : 'div'"
-                :to="service.to"
-                class="group grid gap-x-10 gap-y-4 px-5 py-8 transition-colors sm:px-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,5.4fr)_minmax(0,3.6fr)] lg:py-10"
-                :class="service.to ? 'hover:bg-primary hover:text-secondary' : ''"
-              >
-                <p class="label pt-1.5 text-primary/70 group-hover:text-inherit">
-                  {{ service.kind }}
-                </p>
-                <div>
-                  <h3 class="wd-75 text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold leading-[1.02] tracking-tight">
-                    {{ service.title }}
-                  </h3>
-                  <p class="mt-4 max-w-xl leading-7 text-primary/75 group-hover:text-inherit">{{ service.summary }}</p>
-                  <p v-if="service.proof" class="mt-3 max-w-xl text-sm leading-6 text-primary/70 group-hover:text-inherit">
-                    {{ service.proof }}
-                  </p>
-                </div>
-                <div class="flex items-start justify-between gap-6 lg:flex-col lg:items-end">
-                  <p class="mono text-primary/70 group-hover:text-inherit lg:text-right">{{ service.stack }}</p>
-                  <span
-                    v-if="service.to"
-                    class="grid h-11 w-11 shrink-0 place-items-center border border-current transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  >
-                    <Icon name="ph:arrow-up-right" size="20" />
-                  </span>
-                </div>
-              </component>
+          <ul class="mt-12 grid border-t border-primary md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
+            <li v-for="service in services" :key="service.title" class="flex flex-col border-b border-primary/20 py-7">
+              <h3 class="wd-75 text-[1.6rem] font-extrabold leading-[1.08] tracking-tight">
+                <NuxtLink v-if="service.to" :to="service.to" class="underline decoration-hot decoration-2 underline-offset-4 hover:text-info">{{ service.title }}</NuxtLink>
+                <template v-else>{{ service.title }}</template>
+              </h3>
+              <p class="mt-3 flex-1 leading-7 text-primary/75">{{ service.summary }}</p>
+              <p class="mono mt-4 text-primary/70">{{ service.stack }}</p>
             </li>
-          </ol>
+          </ul>
         </div>
       </section>
 
       <!-- PROCESS : a 14-day ruler -->
-      <section id="Process" class="border-b border-primary py-20 lg:py-28">
+      <section id="Process" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="Process" title="Two weeks from first call to working demo.">
             <p>
@@ -599,48 +721,8 @@ onBeforeUnmount(() => heroObserver?.disconnect());
         </div>
       </section>
 
-      <!-- WORK : editorial rows -->
-      <section id="Work" class="border-b border-primary py-20 lg:py-28">
-        <div class="mx-auto w-full max-w-page px-5 sm:px-8">
-          <SectionHead kicker="Work" title="Recent builds, measured by what they changed." />
-
-          <div class="-mx-5 mt-14 border-t border-primary sm:-mx-8">
-            <component
-              :is="item.href ? (item.href.startsWith('http') ? 'a' : NuxtLinkComp) : 'article'"
-              v-for="item in caseStudies"
-              :key="item.title"
-              :href="item.href && item.href.startsWith('http') ? item.href : undefined"
-              :to="item.href && !item.href.startsWith('http') ? item.href : undefined"
-              class="reveal group grid gap-x-10 gap-y-4 border-b border-primary/20 px-5 py-9 transition-colors hover:bg-primary hover:text-secondary sm:px-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:py-11"
-            >
-              <p class="display text-[1.65rem] leading-[0.95] text-info transition-colors group-hover:text-hot lg:max-w-[14ch] lg:text-[2rem]">
-                {{ item.result }}
-              </p>
-              <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto]">
-                <div>
-                  <h3 class="wd-75 text-[clamp(1.6rem,2.7vw,2.25rem)] font-extrabold leading-[1.05] tracking-tight">
-                    {{ item.title }}
-                  </h3>
-                  <p class="mt-4 max-w-2xl leading-7 text-primary/75 group-hover:text-inherit">{{ item.text }}</p>
-                </div>
-                <span
-                  class="hidden h-11 w-11 shrink-0 place-items-center border border-current transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:grid"
-                >
-                  <Icon name="ph:arrow-up-right" size="20" />
-                </span>
-              </div>
-            </component>
-          </div>
-
-          <NuxtLink to="/projects/" class="link-arrow mt-10">
-            View all projects
-            <Icon name="ph:arrow-right" size="18" />
-          </NuxtLink>
-        </div>
-      </section>
-
       <!-- PRICING : one ruled table + the math -->
-      <section id="Pricing" class="border-b border-primary py-20 lg:py-28">
+      <section id="Pricing" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="Pricing" title="Three ways to work with me. All fixed price.">
             <p>
@@ -692,7 +774,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
       </section>
 
       <!-- PRODUCTS : real footage, loaded on approach -->
-      <section id="Products" class="border-b border-primary py-20 lg:py-28">
+      <section id="Products" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="Products" title="Add-ons I built, live on the SuiteCRM Store.">
             <p>
@@ -736,7 +818,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
       </section>
 
       <!-- PROOF : one loud quote, two quiet ones -->
-      <section id="Proof" class="border-b border-primary py-20 lg:py-28">
+      <section id="Proof" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="Proof" title="What employers and clients say.">
             <p>Two written references from the companies I have worked for, and one of 36 client reviews with a 5.0 average.</p>
@@ -783,7 +865,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
       </section>
 
       <!-- FAQ : every answer visible -->
-      <section id="FAQ" class="border-b border-primary py-20 lg:py-28">
+      <section id="FAQ" class="border-b border-primary py-16 lg:py-20">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <SectionHead kicker="FAQ" title="Common questions." />
 
@@ -846,7 +928,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
                 </a>
               </div>
             </div>
-            <ContactForm />
+            <ContactForm id="Brief" />
           </div>
         </div>
       </section>
@@ -883,6 +965,39 @@ onBeforeUnmount(() => heroObserver?.disconnect());
     grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(7rem, auto);
     grid-template-areas: 'param cond value';
   }
+}
+
+/* Folded case-study detail: a text link that opens, with a 44px target. */
+.more > summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--c-ink) / 0.35);
+  text-underline-offset: 0.3em;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::after {
+  content: '+';
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.more[open] > summary::after {
+  content: '\2212';
+}
+
+.more > summary:hover {
+  color: rgb(var(--c-signal));
 }
 
 /* Five stacked lines on phones, two on wider screens. */
