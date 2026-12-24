@@ -34,6 +34,7 @@ const ICONS = [
   'list-bullets',
   'lock-simple',
   'moon',
+  'phone',
   'plugs-connected',
   'printer',
   'prohibit',

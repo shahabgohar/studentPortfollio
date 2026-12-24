@@ -489,8 +489,8 @@ onBeforeUnmount(() => heroObserver?.disconnect());
             <div>
               <DryRunDemo />
               <p class="mono mt-5 max-w-xl text-primary/65">
-                Try it. Simulated run with sample data. On real builds, live
-                writes stay disabled until you approve them.
+                Try it. This is a simulation with sample data. In real builds, nothing
+                is saved until you approve it.
               </p>
             </div>
           </div>
