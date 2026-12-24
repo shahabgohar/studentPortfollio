@@ -208,14 +208,14 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="morph" aria-label="What I build, with a real number for each service">
-    <svg ref="stage" class="block w-full overflow-visible" :viewBox="`0 0 ${WIDE} 200`" aria-hidden="true">
+    <svg ref="stage" class="block w-full max-w-[17rem] overflow-visible sm:max-w-[25rem]" :viewBox="`0 0 ${WIDE} 200`" aria-hidden="true">
       <rect x="0" y="56" :width="WIDE" height="88" fill="none" stroke="rgb(var(--c-ink))" stroke-width="1.5" :opacity="scale" />
       <path v-for="(d, i) in opening" :key="i" :d="d" :fill="i ? 'rgb(var(--c-paper))' : 'rgb(var(--c-hot))'" />
     </svg>
 
-    <p class="display tabular mt-8 text-[8.5rem] sm:text-[13rem] lg:text-[clamp(12rem,18vw,15rem)]" data-number>{{ shown }}{{ service.suffix }}</p>
-    <div class="mt-6 min-h-[8.5rem] sm:min-h-[6rem]">
-      <p class="wd-75 text-[1.75rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2rem]">{{ line }}</p>
+    <p class="display tabular mt-7 text-[5.5rem] sm:text-[8rem]" data-number>{{ shown }}{{ service.suffix }}</p>
+    <div class="mt-4 min-h-[7.5rem] sm:min-h-[5rem]">
+      <p class="wd-75 text-2xl font-extrabold leading-[1.15] tracking-tight sm:text-[1.625rem]">{{ line }}</p>
       <p class="mt-2.5 leading-6 text-primary/70">{{ service.detail }}</p>
     </div>
     <div class="mt-4 flex items-center justify-between gap-6">
