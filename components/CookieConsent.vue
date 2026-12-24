@@ -71,9 +71,7 @@ onMounted(() => {
       <div class="min-w-0">
         <h2 class="wd-88 text-[0.9375rem] font-bold leading-5">Analytics cookies are optional.</h2>
         <p class="mt-1 text-[0.8125rem] leading-5 text-primary/75">
-          I use essential storage for your theme choice. Google Analytics only
-          loads if you accept analytics cookies. No advertising cookies are
-          enabled.
+          Google Analytics loads only if you accept. No advertising cookies.
           <NuxtLink to="/privacy/" class="underline underline-offset-2 hover:text-info">Privacy notice</NuxtLink>
           <span aria-hidden="true"> / </span>
           <NuxtLink to="/cookies/" class="underline underline-offset-2 hover:text-info">Cookie notice</NuxtLink>

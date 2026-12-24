@@ -20,6 +20,13 @@ const budgetOptions = [
   "Not sure yet",
 ];
 
+// The homepage's "What is slowing you down?" picker can start the brief. It never
+// overwrites something the visitor typed.
+const briefSeed = useState("brief-seed", () => "");
+watch(briefSeed, (seed, previous) => {
+  if (seed && (!message.value.trim() || message.value === previous)) message.value = seed;
+});
+
 const onSubmit = async () => {
   if (status.value === "sending") return;
   status.value = "sending";
