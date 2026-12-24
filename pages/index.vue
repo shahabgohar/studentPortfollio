@@ -398,7 +398,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
     </button>
 
     <main>
-      <!-- HERO : poster headline + one square acts out every service -->
+      <!-- HERO : poster headline + one shape melts from service to service -->
       <section ref="hero" class="border-b border-primary">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <div class="flex items-center justify-between gap-4 border-b border-primary/15 py-3">
@@ -486,7 +486,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
               </div>
             </div>
 
-            <OneSquare />
+            <MorphShape />
           </div>
         </div>
       </section>
