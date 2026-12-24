@@ -398,7 +398,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
     </button>
 
     <main>
-      <!-- HERO : poster headline + a working model of the offer -->
+      <!-- HERO : poster headline + every service drawn as its own number -->
       <section ref="hero" class="border-b border-primary">
         <div class="mx-auto w-full max-w-page px-5 sm:px-8">
           <div class="flex items-center justify-between gap-4 border-b border-primary/15 py-3">
@@ -486,19 +486,27 @@ onBeforeUnmount(() => heroObserver?.disconnect());
               </div>
             </div>
 
-            <div>
-              <DryRunDemo />
-              <p class="mono mt-5 max-w-xl text-primary/65">
-                Try it. This is a simulation with sample data. In real builds, nothing
-                is saved until you approve it.
-              </p>
-            </div>
+            <ServiceSwarm />
           </div>
         </div>
       </section>
 
       <!-- SCALE : the daily call volume, one dot per call -->
       <CallStream />
+
+      <!-- TRY : the approval gate, hands on -->
+      <section id="Try" class="border-b border-primary py-16 lg:py-20">
+        <div class="mx-auto grid w-full max-w-page gap-x-14 gap-y-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          <div class="lg:sticky lg:top-28">
+            <h2 class="display text-balance text-[clamp(2.6rem,5vw,4.5rem)]">You approve. Then it saves.</h2>
+            <p class="mt-6 max-w-md text-lg leading-8 text-primary/75">
+              Try it. This is a simulation with sample data. In real builds, nothing
+              is saved until you approve it.
+            </p>
+          </div>
+          <DryRunDemo />
+        </div>
+      </section>
 
       <!-- START : pick the problem, get a package, a price and the closest build -->
       <section id="Start" class="border-b border-primary py-16 lg:py-20">
