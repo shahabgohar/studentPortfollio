@@ -10,6 +10,14 @@ const RATES = {
 } as const
 type Mode = keyof typeof RATES
 
+// The server side of the same operation. Restates the owner's resume and deck;
+// seat and server counts are a start-of-2026 snapshot, so keep the date.
+const serverFacts = [
+  { value: '200K', text: 'calls an hour at peak' },
+  { value: '69', text: 'servers running 1,320 AI voice-agent seats, at the start of 2026' },
+  { value: '54.9M', text: 'rows (183 GB) in the live call table, kept fast by nightly archiving' },
+]
+
 const mode = ref<Mode>('average')
 const total = ref(0)
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -177,6 +185,22 @@ onBeforeUnmount(() => {
             {{ r.label }}
           </button>
         </div>
+      </div>
+
+      <div class="mt-12 border-t border-secondary/30 pt-8">
+        <h3 class="wd-75 text-[clamp(1.6rem,2.7vw,2.25rem)] font-extrabold leading-[1.05] tracking-tight">
+          I also keep the system behind those calls fast.
+        </h3>
+        <dl class="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-3">
+          <div v-for="fact in serverFacts" :key="fact.value" class="flex flex-col-reverse justify-end">
+            <dt class="mt-2 max-w-[30ch] text-[0.9375rem] leading-6 text-secondary/80">{{ fact.text }}</dt>
+            <dd class="display tabular text-[clamp(3rem,5.5vw,4.5rem)]">{{ fact.value }}</dd>
+          </div>
+        </dl>
+        <p class="mt-7 max-w-2xl leading-7 text-secondary/80">
+          Call search no longer scans the whole table, and supervisor dashboards
+          load in 2.8 seconds instead of 36.
+        </p>
       </div>
     </div>
   </section>
